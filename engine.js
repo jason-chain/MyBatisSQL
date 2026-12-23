@@ -48,7 +48,21 @@ const Engine = (() => {
     if(/^\s*[\[{]/.test(src)) {
       try { const obj=JSON.parse(src); if(obj.message||Array.isArray(obj)){read(JSON.stringify(obj),1);return out;} } catch {}
     }
-    src.split('\n').forEach((s,i)=>{
+    // The browser may flatten an entire log page. Split on logger headers,
+    // including damaged dates, without splitting timestamps in SQL or parameters.
+    function readPhysicalLine(s,i){
+      if(!/^\s*(?:\{|\[\s*\{)/.test(s)){
+        const header=/(?:^|[ \t]+)(?=(?:[\x00-\x08\x0b\x0c\x0e-\x1f][ \t]*)?(?:(?:\d{4}-\d\d-\d\d|-\d\d)[ T])?\d\d:\d\d:\d\d(?:[,.]\d{1,9})?[ \t]+\[(?:DEBUG|TRACE|INFO|WARN|ERROR)\][ \t]+\[)/gi;
+        const parts=s.split(header);
+        if(parts.length>1){
+          for(const part of parts){
+            if(!part.trim())continue;
+            cur=null;
+            read(part,i+1);
+          }
+          return;
+        }
+      }
       if(!s.trimStart().startsWith('{')&&/Preparing\s*:/i.test(s)&&/\s=+>\s*Parameters\s*:/i.test(s)){
         const pieces=s.split(/\s+(?==+>\s*Parameters\s*:)/i);
         if(pieces.length===2 && !/\b(?:DEBUG|INFO|TRACE)\b.*\b(?:DEBUG|INFO|TRACE)\b/.test(s)){
@@ -57,7 +71,8 @@ const Engine = (() => {
         }
       }
       read(s,i+1);
-    });
+    }
+    src.split('\n').forEach(readPhysicalLine);
     return out;
   }
 
