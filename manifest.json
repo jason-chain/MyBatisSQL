@@ -1,0 +1,10 @@
+{
+ "manifest_version":3,
+ "name":"MyBatis SQL Helper · 日志还原",
+ "version":"1.0.0",
+ "description":"从 MyBatis 日志批量还原 SQL，在本机配对参数、格式化、筛选和复制。",
+ "permissions":["sidePanel","storage","contextMenus","activeTab","scripting"],
+ "action":{"default_title":"打开 SQL 还原助手"},
+ "background":{"service_worker":"worker.js"},
+ "side_panel":{"default_path":"index.html"}
+}

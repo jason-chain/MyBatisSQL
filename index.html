@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyBatis SQL Helper</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><b class="logo">SQL</b><div><h1>MyBatis SQL Helper</h1><small>日志还原助手</small></div><button id="pop" title="在独立标签页打开">新标签页 ↗</button></header>
+<section class="box">
+<div class="bar"><strong>日志输入</strong><span class="local">● 本地解析</span><button class="link" id="demo">载入示例</button><button class="link" id="clear">清空</button></div>
+<textarea spellcheck="false" id="input" aria-label="MyBatis 日志" autocomplete="off" placeholder="粘贴 Preparing 和 Parameters 日志，支持多条及 JSON 格式"></textarea>
+<div class="bar"><select id="db" aria-label="数据库"><option value="mysql">MySQL</option><option value="oracle">Oracle</option><option value="postgres">PostgreSQL</option><option value="sqlserver">SQL Server</option></select><label><input type="checkbox" id="format" checked>格式化</label><button class="primary" id="run">还原 SQL</button></div>
+</section>
+<div class="bar prefs"><label><input type="checkbox" id="mask">敏感数据脱敏</label><button id="historyBtn" class="link">历史记录 ▾</button></div>
+<p id="privacy" hidden>已遮盖常见手机号及长数字。脱敏 SQL 仅供核对，分享前请检查姓名、地址等信息。</p>
+<section id="history" class="box" hidden><div class="bar"><label><input type="checkbox" id="remember">保存近期结果</label><button id="erase">删除历史</button></div><p>仅保存在本机，最多 10 批。关闭后停止新增，已保存内容可手动删除。未脱敏时会保存原始参数。</p><div id="past"></div></section>
+<div class="bar"><h2>解析结果</h2><small id="stats" role="status"></small><button id="copyAll">全部复制</button></div>
+<div class="bar filters"><input type="search" id="query" placeholder="搜索表名、字段、Mapper" aria-label="搜索结果"><select id="kind" aria-label="筛选"><option value="">全部类型</option><option>SELECT</option><option>INSERT</option><option>UPDATE</option><option>DELETE</option><option value="error">待核对</option></select><button id="fold">折叠</button></div>
+<div id="results"></div><output id="toast" role="status" hidden></output>
+</main><script src="engine.js"></script><script src="app.js"></script></body></html>
